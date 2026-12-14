@@ -12,6 +12,7 @@
 
   var state = {
     catalog: null,
+    lastCheck: null,
     subjectById: Object.create(null),
     lawById: Object.create(null),
     expanded: new Set(),
@@ -79,6 +80,27 @@
       });
   }
 
+  function loadLastCheck() {
+    return fetch("data/last-check.json", { cache: "no-cache" })
+      .then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      })
+      .then(function (data) {
+        state.lastCheck = data || null;
+        return state.lastCheck;
+      })
+      .catch(function () {
+        return null;
+      });
+  }
+
+  function refreshLastCheck() {
+    return loadLastCheck().then(function () {
+      renderFooter();
+    });
+  }
+
   function indexCatalog(catalog) {
     state.subjectById = Object.create(null);
     state.lawById = Object.create(null);
@@ -105,13 +127,18 @@
   function renderFooter() {
     var meta = state.catalog && state.catalog.meta;
     if (!meta) return;
+    var check = state.lastCheck;
     el.sidebarFoot.innerHTML =
-      '<span class="foot-line">数据版本 ' + escapeHtml(meta.upstreamVersion || "—") + "</span>" +
+      (check && check.checkedAt
+        ? '<span class="foot-line">上次核对 ' + formatTime(check.checkedAt) + "</span>"
+        : "") +
+      '<span class="foot-line">源站版本 ' + escapeHtml(meta.upstreamVersion || "—") + "</span>" +
       '<span class="foot-line">更新于 ' + formatTime(meta.generatedAt) +
       " · " + meta.subjectCount + " 学科 / " + meta.lawCount + " 部</span>";
     el.sidebarFoot.title =
-      "「更新于」是数据内容的版本时间，不是检查时间。\n" +
-      "源站每天 06:00 自动检查一次，没有新版本就不改动数据。";
+      "「上次核对」是最近一次与源站逐条比对正文的时间，每天 06:00 自动核对。\n" +
+      "「更新于」是正文最后一次发生实际变化的时间。\n" +
+      "「源站版本」由源站提供；即使源站不升版本号，我们也会全量比对正文。";
   }
 
   function toast(opts) {
@@ -577,6 +604,7 @@
     var renamed = diff.lawsRenamed || [];
     var moved = diff.lawsMoved || [];
     var subjAdded = diff.subjectsAdded || [];
+    var written = (info && info.content && info.content.written) || 0;
 
     var parts = [];
     if (subjAdded.length) parts.push("新增学科 " + subjAdded.length);
@@ -584,6 +612,7 @@
     if (removed.length) parts.push("下架 " + removed.length + " 部");
     if (renamed.length) parts.push("改名 " + renamed.length + " 部");
     if (moved.length) parts.push("调整学科 " + moved.length + " 部");
+    if (written) parts.push("正文更新 " + written + " 部");
 
     var unchanged = parts.length === 0;
     var seconds = ((info && info.durationMs) || 0) / 1000;
@@ -655,6 +684,7 @@
     el.syncDot.hidden = true;
 
     renderFooter();
+    refreshLastCheck();
     applyRoute();
     setSyncing(false);
 
@@ -1357,6 +1387,7 @@
       el.collapseAll.textContent = state.expanded.size ? "全部收起" : "全部展开";
 
       renderFooter();
+      refreshLastCheck();
 
       bindEvents();
 

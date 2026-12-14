@@ -1,7 +1,7 @@
 {
-"generatedAt": "2026-10-23T20:57:35+08:00",
+"generatedAt": "2026-12-14T22:46:27+08:00",
 "lawCount": 247,
-"totalChars": 1870946,
+"totalChars": 1870947,
 "laws": {
 "1081": {
 "hash": "294f120e94e148e2dc5f9ab652564cc93c5be1ef",
@@ -379,9 +379,9 @@
 "chars": 9736
 },
 "1358": {
-"hash": "e99a1b69d6ca50245dfafa0bc283d4bfcb10c211",
+"hash": "6fc3549d75cdd5c5125c24001f628f0a1323daea",
 "chapters": 16,
-"chars": 74247
+"chars": 74248
 },
 "1377": {
 "hash": "0d23a4d706b2d1c3400a3c2e94bd8451b032b03b",

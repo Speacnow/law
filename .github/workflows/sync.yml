@@ -43,9 +43,12 @@ jobs:
             echo "本次无变化，跳过提交"
             exit 0
           fi
-          # 只有心跳文件变化时，提交信息写明是心跳
-          if git diff --cached --name-only | grep -qv '^data/heartbeat\.json$'; then
+          # 区分真实数据更新 / 每日核对 / 心跳
+          files="$(git diff --cached --name-only)"
+          if echo "$files" | grep -qv -e '^data/heartbeat\.json$' -e '^data/last-check\.json$'; then
             msg="chore: 同步法律法规 $(date -u +%F)"
+          elif echo "$files" | grep -q '^data/last-check\.json$'; then
+            msg="chore: 核对 $(date -u +%F)"
           else
             msg="chore: 心跳 $(date -u +%F)"
           fi

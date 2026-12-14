@@ -2,7 +2,7 @@
   "meta": {
     "source": "https://www.zhumavip.com/w/fvhuibian?businessType=104&legalQuestionType=1&mineType=",
     "api": "https://online-web-api-cdn.zhumavip.com/api/laws/listV2?businessType=104&legalQuestionType=1&mineType=",
-    "generatedAt": "2026-10-23T20:57:34+08:00",
+    "generatedAt": "2026-12-14T22:46:26+08:00",
     "subjectCount": 8,
     "lawCount": 247,
     "upstreamVersion": "20261023182425"

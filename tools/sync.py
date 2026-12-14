@@ -18,6 +18,7 @@
   data/sync-state.json               上次同步的版本号
   data/changelog/YYYY-MM-DD.json     变更记录
   data/last-update.json              上次同步结果（给页面看）
+  data/last-check.json               最近一次核对的时间（每天都会更新）
 """
 import argparse
 import hashlib
@@ -52,6 +53,7 @@ MANIFEST = os.path.join(DATA_DIR, "content-manifest.json")
 STATE = os.path.join(DATA_DIR, "sync-state.json")
 CHANGELOG_DIR = os.path.join(DATA_DIR, "changelog")
 LAST_UPDATE = os.path.join(DATA_DIR, "last-update.json")
+LAST_CHECK = os.path.join(DATA_DIR, "last-check.json")
 LOCK = os.path.join(DATA_DIR, ".sync.lock")
 LOCK_TTL = 900          # 秒：超过这个时间的锁视为上次崩溃留下的
 
@@ -240,12 +242,14 @@ def sync_content(catalog, tree_payload, progress=None):
                 "chars": chars,
             }
 
-    atomic_write(MANIFEST, json.dumps({
-        "generatedAt": now_iso(),
-        "lawCount": len(manifest),
-        "totalChars": total_chars,
-        "laws": manifest,
-    }, ensure_ascii=False, indent=0))
+    old_manifest = read_json(MANIFEST, {}) or {}
+    if written or old_manifest.get("laws") != manifest:
+        atomic_write(MANIFEST, json.dumps({
+            "generatedAt": now_iso(),
+            "lawCount": len(manifest),
+            "totalChars": total_chars,
+            "laws": manifest,
+        }, ensure_ascii=False, indent=0))
 
     return {
         "lawCount": len(manifest),
@@ -313,38 +317,18 @@ def run_sync(force=False, with_content=True, progress=None, dry_run=False):
 
 
 def _run_sync(force=False, with_content=True, progress=None, dry_run=False):
-    """执行一次同步。force=True 时即使版本号相同也重新抓取。
+    """执行一次同步。
+
+    不再凭源站版本号跳过：版本号可能长期不变，而正文已经改了。
+    每次都全量拉取目录 + 正文并比对哈希，只有真正变化才改写数据文件；
+    无论有没有变化，都写 data/last-check.json 记录这次核对时间。
 
     progress(phase, done, total) 会在 'catalog' / 'content' 阶段被调用。
     """
     started = time.time()
     version = fetch_version()
-    state = read_json(STATE, {}) or {}
     old_catalog = load_catalog()
-    manifest = read_json(MANIFEST, {}) or {}
-
-    has_content = os.path.isdir(LAWS_DIR) and bool(manifest.get("laws"))
-    up_to_date = (
-        not force
-        and version
-        and state.get("upstreamVersion") == version
-        and old_catalog
-        and (has_content or not with_content)
-    )
-    if up_to_date:
-        return {
-            "ok": True,
-            "changed": False,
-            "reason": "版本未变化",
-            "version": version,
-            "meta": old_catalog["meta"],
-            "diff": empty_diff(),
-            "content": {"lawCount": len(manifest.get("laws") or {}),
-                        "chapters": sum(m["chapters"] for m in (manifest.get("laws") or {}).values()),
-                        "chars": sum(m["chars"] for m in (manifest.get("laws") or {}).values()),
-                        "written": 0},
-            "durationMs": int((time.time() - started) * 1000),
-        }
+    old_meta = (old_catalog or {}).get("meta") or {}
 
     if progress:
         progress("catalog", 0, 1)
@@ -353,11 +337,11 @@ def _run_sync(force=False, with_content=True, progress=None, dry_run=False):
     catalog = build_catalog(payload)
     if version:
         catalog["meta"]["upstreamVersion"] = version
+    elif old_meta.get("upstreamVersion"):
+        catalog["meta"]["upstreamVersion"] = old_meta.get("upstreamVersion")
 
     diff = diff_catalogs(old_catalog, catalog)
-
-    # 版本变了但目录没变 => 疑似条文修订，正文需要全量重抓（这里本来也是全量，只是记录一下）
-    content_changed = bool(diff and not diff["unchanged"])
+    catalog_changed = bool(diff and not diff["unchanged"])
 
     # 先抓正文到内存, 失败则整批放弃（不写盘）
     content_stats = {"lawCount": 0, "chapters": 0, "chars": 0, "written": 0}
@@ -368,47 +352,68 @@ def _run_sync(force=False, with_content=True, progress=None, dry_run=False):
     if progress:
         progress("catalog", 1, 1)
 
+    changed = catalog_changed or bool(content_stats.get("written"))
+    version_changed = bool(version) and version != old_meta.get("upstreamVersion")
+    checked_at = now_iso()
+    duration_ms = int((time.time() - started) * 1000)
+
+    # 没有变化时沿用上次的生成时间，避免页脚「更新于」每天跟着核对时间跳
+    if not changed and old_meta.get("generatedAt"):
+        catalog["meta"]["generatedAt"] = old_meta["generatedAt"]
+
     if not dry_run:
-        # 原始树
-        atomic_write_bytes(SRC, raw)
-
-        write_catalog(catalog)
-
         info = {
-            "at": now_iso(),
+            "at": checked_at,
             "ok": True,
-            "durationMs": int((time.time() - started) * 1000),
-            "upstreamVersion": version,
+            "durationMs": duration_ms,
+            "upstreamVersion": catalog["meta"].get("upstreamVersion"),
             "subjectCount": catalog["meta"]["subjectCount"],
             "lawCount": catalog["meta"]["lawCount"],
             "content": content_stats,
             "diff": diff,
         }
-        atomic_write(LAST_UPDATE, json.dumps(info, ensure_ascii=False, indent=2))
-        atomic_write(STATE, json.dumps({
-            "upstreamVersion": version,
-            "at": info["at"],
-        }, ensure_ascii=False, indent=2))
 
-        if not diff["unchanged"] or content_stats.get("written"):
-            os.makedirs(CHANGELOG_DIR, exist_ok=True)
-            atomic_write(
-                os.path.join(CHANGELOG_DIR, today() + ".json"),
-                json.dumps({"at": info["at"], "version": version, "diff": diff,
-                            "content": content_stats}, ensure_ascii=False, indent=2),
-            )
+        if changed or version_changed or not old_catalog:
+            # 原始树 + 目录
+            atomic_write_bytes(SRC, raw)
+            write_catalog(catalog)
+
+            atomic_write(LAST_UPDATE, json.dumps(info, ensure_ascii=False, indent=2))
+            atomic_write(STATE, json.dumps({
+                "upstreamVersion": catalog["meta"].get("upstreamVersion"),
+                "at": checked_at,
+            }, ensure_ascii=False, indent=2))
+
+            if changed:
+                os.makedirs(CHANGELOG_DIR, exist_ok=True)
+                atomic_write(
+                    os.path.join(CHANGELOG_DIR, today() + ".json"),
+                    json.dumps({"at": checked_at, "version": version, "diff": diff,
+                                "content": content_stats}, ensure_ascii=False, indent=2),
+                )
+
+        # 每次真实核对都记录，页脚据此显示「上次核对」
+        atomic_write(LAST_CHECK, json.dumps({
+            "checkedAt": checked_at,
+            "upstreamVersion": catalog["meta"].get("upstreamVersion"),
+            "changed": changed,
+            "lawsWritten": content_stats.get("written", 0),
+            "catalogChanged": catalog_changed,
+            "durationMs": duration_ms,
+        }, ensure_ascii=False, indent=2))
     else:
         info = {"at": now_iso(), "dryRun": True, "version": version}
 
     return {
         "ok": True,
-        "changed": (not diff["unchanged"]) or bool(content_stats.get("written")),
+        "changed": changed,
         "version": version,
         "meta": catalog["meta"],
         "diff": diff,
         "content": content_stats,
+        "checkedAt": checked_at,
         "info": info,
-        "durationMs": int((time.time() - started) * 1000),
+        "durationMs": duration_ms,
     }
 
 
