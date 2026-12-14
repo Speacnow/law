@@ -31,6 +31,9 @@ jobs:
       - name: 同步目录与正文
         run: python tools/sync.py --once
 
+      - name: 同步公安与信访官方数据
+        run: python tools/official_sync.py --once
+
       - name: 心跳（每月一次，避免 60 天无提交被暂停定时任务）
         run: python tools/heartbeat.py
 
@@ -45,9 +48,9 @@ jobs:
           fi
           # 区分真实数据更新 / 每日核对 / 心跳
           files="$(git diff --cached --name-only)"
-          if echo "$files" | grep -qv -e '^data/heartbeat\.json$' -e '^data/last-check\.json$'; then
+          if echo "$files" | grep -qv -e '^data/heartbeat\.json$' -e '^data/last-check\.json$' -e '^data/official-last-check\.json$'; then
             msg="chore: 同步法律法规 $(date -u +%F)"
-          elif echo "$files" | grep -q '^data/last-check\.json$'; then
+          elif echo "$files" | grep -q -e '^data/last-check\.json$' -e '^data/official-last-check\.json$'; then
             msg="chore: 核对 $(date -u +%F)"
           else
             msg="chore: 心跳 $(date -u +%F)"

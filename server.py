@@ -33,9 +33,29 @@ from sync import (  # noqa: E402
     run_sync,
 )
 from build_catalog import load_catalog  # noqa: E402
+from official_sync import (  # noqa: E402
+    CATALOG_JSON as OFFICIAL_CATALOG,
+    LAST_CHECK as OFFICIAL_LAST_CHECK,
+    LAST_UPDATE as OFFICIAL_LAST_UPDATE,
+    MANIFEST as OFFICIAL_MANIFEST,
+    run_official_sync,
+)
 
 _update_lock = threading.Lock()
 _version_cache = {"value": None, "at": 0.0}
+
+
+def run_all_sync(force=False, with_content=True):
+    """先同步主站（全国人大 API），再同步公安 / 信访官方数据。"""
+    result = run_sync(force=force, with_content=with_content)
+    if result.get("busy"):
+        return result
+    try:
+        official = run_official_sync(force=force, with_content=with_content)
+    except Exception as exc:
+        official = {"ok": False, "error": str(exc)}
+    result["official"] = official
+    return result
 
 
 def now_iso():
@@ -149,13 +169,20 @@ class Handler(SimpleHTTPRequestHandler):
             "upstream": {"version": upstream},
             "stale": bool(upstream) and local_version != upstream,
             "lastUpdate": read_json(LAST_UPDATE),
+            "official": {
+                "lawCount": ((read_json(OFFICIAL_CATALOG, {}) or {}).get("meta") or {}).get("lawCount", 0),
+                "generatedAt": ((read_json(OFFICIAL_CATALOG, {}) or {}).get("meta") or {}).get("generatedAt"),
+                "lastUpdate": read_json(OFFICIAL_LAST_UPDATE),
+                "lastCheck": read_json(OFFICIAL_LAST_CHECK),
+                "manifestLawCount": len((read_json(OFFICIAL_MANIFEST, {}) or {}).get("laws") or {}),
+            },
         })
 
     def handle_update(self, force=False):
         if not _update_lock.acquire(blocking=False):
             return self.send_json({"ok": False, "error": "正在同步中, 请稍候"}, 409)
         try:
-            result = run_sync(force=force, with_content=True)
+            result = run_all_sync(force=force, with_content=True)
         except Exception as exc:  # 网络 / 解析 / 写盘
             info = {"at": now_iso(), "ok": False, "error": str(exc)}
             try:
@@ -181,6 +208,7 @@ class Handler(SimpleHTTPRequestHandler):
             "content": result.get("content"),
             "info": result.get("info"),
             "durationMs": result.get("durationMs"),
+            "official": result.get("official"),
         })
 
 
@@ -227,7 +255,7 @@ def start_scheduler(interval_hours=24):
             acquired = _update_lock.acquire(blocking=False)
             if acquired:
                 try:
-                    result = run_sync(force=False, with_content=True)
+                    result = run_all_sync(force=False, with_content=True)
                     if result.get("busy"):
                         print("[自动同步] 另一个进程正在同步，本次跳过")
                     elif result.get("changed"):
@@ -235,7 +263,14 @@ def start_scheduler(interval_hours=24):
                         print("[自动同步] 完成：%d 部 / %d 章（版本 %s）" % (
                             c.get("lawCount", 0), c.get("chapters", 0), result.get("version")))
                     else:
-                        print("[自动同步] 版本未变化（%s），跳过" % result.get("version"))
+                        print("[自动同步] 基础版本未变化（%s），跳过" % result.get("version"))
+                    official = result.get("official") or {}
+                    if official.get("ok"):
+                        print("[官方同步] 完成：%d 部（公安 33 / 信访 15），写入 %d 部，用时 %d ms" % (
+                            official.get("lawCount", 0), official.get("written", 0),
+                            official.get("durationMs", 0)))
+                    else:
+                        print("[官方同步] 失败：%s" % official.get("error", "未知错误"))
                 except Exception as exc:
                     print("[自动同步] 失败：%s" % exc)
                 finally:
@@ -265,17 +300,24 @@ def main():
 
     if args.update_only:
         print("同步中…")
-        result = run_sync(force=args.force, with_content=True)
+        result = run_all_sync(force=args.force, with_content=True)
         if result.get("busy"):
             print("另一个进程正在同步（%s），请稍后再试。" % result.get("reason"))
             return
         c = result.get("content") or {}
-        if not result.get("changed"):
-            print("已是最新（版本 %s），未做改动。" % result.get("version"))
-            return
-        print("完成：%d 学科 / %d 部 / %d 章 / %s 字" % (
-            result["meta"]["subjectCount"], result["meta"]["lawCount"],
-            c.get("chapters", 0), format(c.get("chars", 0), ",")))
+        if result.get("changed"):
+            print("基础数据完成：%d 学科 / %d 部 / %d 章 / %s 字" % (
+                result["meta"]["subjectCount"], result["meta"]["lawCount"],
+                c.get("chapters", 0), format(c.get("chars", 0), ",")))
+        else:
+            print("基础数据已是最新（版本 %s），未做改动。" % result.get("version"))
+        official = result.get("official") or {}
+        if official.get("ok"):
+            print("官方数据完成：%d 部（公安 33 / 信访 15），写入 %d 部，用时 %d ms" % (
+                official.get("lawCount", 0), official.get("written", 0),
+                official.get("durationMs", 0)))
+        else:
+            print("官方数据同步失败：%s" % official.get("error", "未知错误"))
         return
 
     if port_in_use(args.bind, args.port):

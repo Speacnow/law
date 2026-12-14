@@ -1,6 +1,6 @@
 # 部署与更新指南
 
-三种部署方式，**共用同一套同步逻辑**（`tools/sync.py`），区别只是「谁在什么时候触发它」。
+三种部署方式，**共用同一套同步逻辑**（基础数据 `tools/sync.py` + 官方补充数据 `tools/official_sync.py`），区别只是「谁在什么时候触发它」。
 
 | 方式 | 谁提供页面 | 谁触发更新 | 手机能看 | 点击更新 | 费用 |
 | --- | --- | --- | --- | --- | --- |
@@ -23,10 +23,12 @@
       ↓ 变了
 拉目录 listV2 → 对比出新增/下架/改名
       ↓
-拉正文（8 个学科各 1 次请求，约 3 秒）
+拉正文（基础 8 个学科各 1 次请求，约 3 秒）
       ↓
 写 data/catalog.json + data/laws/*.json
 ```
+
+随后 `tools/official_sync.py` 同步公安 33 部、信访 15 部：按标题查询国家法律法规数据库；版本未变时复用本地 docx 解析结果，版本变化才下载；政府网 / 公报 / 信访局页面每次核对，正文哈希不变不重写。首次全量约 40 多秒（本机实测 44 秒），之后带缓存约 40 秒；任一官方条目首次抓取失败会整批中止，不会发布缺条目的目录。
 
 **③ 三个入口调用同一个脚本：**
 
@@ -75,12 +77,12 @@ python --version
 ### 1.3 验证
 
 1. 打开 http://127.0.0.1:8123，左侧点「民法 → 民法典」，右侧应出现正文和章节目录；
-2. 点右上角 **同步更新**，几秒后右下角提示「已是最新版本」（版本没变时不会重复抓）；
-3. 页脚显示「数据更新于 … · 8 个学科 · 247 部」。
+2. 点右上角 **同步更新**，本机基础+官方合计约 40 多秒后右下角提示「已是最新版本」；
+3. 右上角「详情」弹窗显示「上次核对 / 源站版本 / 更新于 … · 10 个学科 / 295 部」。
 
 ### 1.4 自动更新
 
-`server.py` 自带后台线程：**启动时补跑一次，之后每天检查一次版本号**。版本没变就直接跳过（不到 1 秒），变了自己抓。
+`server.py` 自带后台线程：**启动时补跑一次，之后每天检查基础版本并核对官方数据**。基础版本没变时跳过基础下载，但仍会核对公安 / 信访来源；官方版本未变则复用缓存。
 
 同步带跨进程文件锁（`data/.sync.lock`）：万一你有两个实例或定时任务撞在一起，只有一个真正执行，另一个打印「另一个进程正在同步，本次跳过」；写文件走「临时文件 + 重试替换」，遇到只读或短暂占用会自动重试并兜底覆盖，不会让整次同步失败。
 
@@ -311,7 +313,7 @@ asyncSync: true,
 | GitHub + Worker | 填 Worker 地址、`asyncSync: true` | GitHub Actions（按钮触发） |
 | Cloudflare Pages | 同 GitHub + Worker | 同上 |
 
-同步逻辑一行都不用改——它始终是 `tools/sync.py`。
+同步逻辑一行都不用改——基础数据始终是 `tools/sync.py`，官方数据始终是 `tools/official_sync.py`。
 
 ---
 
@@ -321,14 +323,18 @@ asyncSync: true,
 data/
 ├─ catalog.json            目录（学科 → 法律 → 章节数）
 ├─ catalog.js              同上，页面 <script> 直接加载
+├─ official-catalog.json / .js  公安 / 信访目录，页面加载后与基础目录合并
 ├─ laws/<lawId>.json       单部法正文（章节 + 条文），按需加载
+├─ official-laws/<lawId>.json 公安 / 信访单部法正文
 ├─ content-manifest.json   正文清单（哈希/章节数/字数）
+├─ official-manifest.json  官方正文清单（来源版本/哈希/字数）
 ├─ sync-state.json         上次同步的版本号（用于跳过无变化）
 ├─ last-update.json        上次同步结果（页面提示用）
+├─ official-last-check.json / official-last-update.json  官方核对/更新记录
 └─ changelog/YYYY-MM-DD.json  每次变更的记录
 ```
 
-当前规模：**8 学科 / 247 部 / 1033 章 / 187 万字 / 约 5.7 MB**。
+当前规模：**10 学科 / 295 部 / 约 232 万字**（基础 8 学科 247 部 + 公安 33 部 + 信访 15 部）。
 单部法最大约 330 KB（民法典），手机按需加载单部，不会一次拉全站。
 
 数据来源：
@@ -339,6 +345,8 @@ POST /api/laws/info   {"id": 学科id}          该学科全部章节正文
 GET  /api/office/laws/lawVersion             版本号
 ```
 
+官方补充来源：国家法律法规数据库（`flk.npc.gov.cn`，40 部）、中国政府网国家规章库（4 部）、国务院公报（1 部）、国家信访局（3 部）。每个条目在 `tools/official_sync.py` 的 `ENTRIES` 中登记了来源 URL；更新通过 `official-manifest.json` 的 `sourceVersion` 和正文哈希判断，未变化不会重复写文件。
+
 ---
 
 ## 六、常见问题
@@ -346,8 +354,8 @@ GET  /api/office/laws/lawVersion             版本号
 | 现象 | 原因 | 处理 |
 | --- | --- | --- |
 | 点按钮提示「无法连接同步服务」 | 页面没有后端，或 `config.js` 没配 | 本机用 `server.py` 启动；线上配 `syncEndpoint` |
-| 按钮转圈很久后提示「同步超时」 | 源站慢 / 网络不通 | 重试；或先跑 `python tools/sync.py --check` 看能否连上 |
-| 点了按钮但数据没变 | 版本号没变（正常） | 页脚看版本；确实有新法再看 `/api/status` |
+| 按钮转圈很久后提示「同步超时」 | 官方来源多、网络慢（正常约 40 多秒） | 重试；或先跑 `python tools/official_sync.py --once --dry-run` 看官方源是否可达 |
+| 点了按钮但数据没变 | 基础版本和官方来源都没有变化（正常） | 「详情」看上次核对；确实有新法再看 `/api/status` 的 `official` |
 | GitHub Actions 提交 403 | 没开写权限 | 第 2.3 步 |
 | Pages 打开 404 | 分支/目录选错 | `main` + `/ (root)` |
 | Actions 定时不跑了 | 仓库 60 天无提交被暂停 | 已内置**心跳**（`tools/heartbeat.py`，每月自动提交一次时间戳）；万一还是停了，Actions 页面点 `Enable workflow` |
@@ -404,9 +412,12 @@ python tools/sync.py --check          :: 只比较版本号
 python tools/sync.py --once --dry-run :: 抓取但不写盘（调试用）
 python tools/sync.py --once --no-content :: 只更新目录
 
+python tools/official_sync.py --once         :: 只同步公安 / 信访官方数据
+python tools/official_sync.py --once --force :: 忽略缓存全部重抓
+python tools/official_sync.py --once --dry-run :: 只抓取校验不写盘
+
 python tools/fetch_source.py          :: 只抓原始目录树（调试用）
 python tools/build_catalog.py         :: 只重建 catalog（不比对）
 ```
-
 
 

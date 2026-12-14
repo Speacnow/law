@@ -1,0 +1,847 @@
+{
+  "generatedAt": "2026-12-15T00:21:11+08:00",
+  "lawCount": 48,
+  "totalChars": 453583,
+  "laws": {
+    "900101": {
+      "id": 900101,
+      "title": "中华人民共和国人民警察法",
+      "subjectId": 900001,
+      "subjectTitle": "公安",
+      "hash": "87908a76224e7d3c3b95d629cebdcd03fb596322f8b6524760282d3e8bf05630",
+      "chars": 5326,
+      "chapters": 8,
+      "fetchedAt": "2026-12-15T00:21:11+08:00",
+      "sourceType": "flk",
+      "sourceUrl": "https://flk.npc.gov.cn/",
+      "sourceVersion": {
+        "bbbs": "2c909fdd678bf17901678bf74cef06a9",
+        "gbrq": "2012-10-26",
+        "sxrq": "2013-01-01",
+        "sxx": 3
+      }
+    },
+    "900102": {
+      "id": 900102,
+      "title": "公安机关办理行政案件程序规定",
+      "subjectId": 900001,
+      "subjectTitle": "公安",
+      "hash": "aa659b95338da0c0f7285b2da491e9bfeeb0b755b10bf50ae0387e0fa23e6bc7",
+      "chars": 37100,
+      "chapters": 15,
+      "fetchedAt": "2026-12-15T00:21:11+08:00",
+      "sourceType": "gov",
+      "sourceUrl": "https://www.gov.cn/zhengce/2021-12/25/content_5712865.htm",
+      "sourceVersion": {
+        "url": "https://www.gov.cn/zhengce/2021-12/25/content_5712865.htm"
+      }
+    },
+    "900103": {
+      "id": 900103,
+      "title": "中华人民共和国人民警察使用警械和武器条例",
+      "subjectId": 900001,
+      "subjectTitle": "公安",
+      "hash": "978b5bb63f0fd08f5968454c2aecac584442f070b5efa140d44392fc60099f07",
+      "chars": 2460,
+      "chapters": 5,
+      "fetchedAt": "2026-12-15T00:21:11+08:00",
+      "sourceType": "flk",
+      "sourceUrl": "https://flk.npc.gov.cn/",
+      "sourceVersion": {
+        "bbbs": "ff8080816f3e98bd016f41eb876901ce",
+        "gbrq": "1996-01-16",
+        "sxrq": null,
+        "sxx": 3
+      }
+    },
+    "900104": {
+      "id": 900104,
+      "title": "公安机关督察条例",
+      "subjectId": 900001,
+      "subjectTitle": "公安",
+      "hash": "7f471bdb34fe2d5129a13666ae6eb78525266d1d74ed4e166b3e3d959b6db229",
+      "chars": 2300,
+      "chapters": 1,
+      "fetchedAt": "2026-12-15T00:21:11+08:00",
+      "sourceType": "flk",
+      "sourceUrl": "https://flk.npc.gov.cn/",
+      "sourceVersion": {
+        "bbbs": "ff8080816f3e9784016f424ddf8404c9",
+        "gbrq": "2011-08-31",
+        "sxrq": null,
+        "sxx": 3
+      }
+    },
+    "900105": {
+      "id": 900105,
+      "title": "公安机关组织管理条例",
+      "subjectId": 900001,
+      "subjectTitle": "公安",
+      "hash": "2f57f6ae142e784ae21f8cd942872c69a1c1c9f25d60a294cc36a6889ee9db74",
+      "chars": 3778,
+      "chapters": 7,
+      "fetchedAt": "2026-12-15T00:21:11+08:00",
+      "sourceType": "flk",
+      "sourceUrl": "https://flk.npc.gov.cn/",
+      "sourceVersion": {
+        "bbbs": "ff8080816f3cbb3c016f4029c87b0104",
+        "gbrq": "2006-11-13",
+        "sxrq": null,
+        "sxx": 3
+      }
+    },
+    "900106": {
+      "id": 900106,
+      "title": "中华人民共和国人民警察警衔条例",
+      "subjectId": 900001,
+      "subjectTitle": "公安",
+      "hash": "2c20e7128f34fc3105ea71a4696b63fcc23a435b553414b674bea76118296ead",
+      "chars": 2297,
+      "chapters": 6,
+      "fetchedAt": "2026-12-15T00:21:11+08:00",
+      "sourceType": "flk",
+      "sourceUrl": "https://flk.npc.gov.cn/",
+      "sourceVersion": {
+        "bbbs": "2c909fdd678bf17901678bf7002b054b",
+        "gbrq": "2009-08-27",
+        "sxrq": "2009-08-27",
+        "sxx": 3
+      }
+    },
+    "900107": {
+      "id": 900107,
+      "title": "公安机关维护民警执法权威工作规定",
+      "subjectId": 900001,
+      "subjectTitle": "公安",
+      "hash": "26635c716797465f1903082aec4aca8fc5c5d71bda009bd81d3d6ab9cee5e10c",
+      "chars": 3697,
+      "chapters": 1,
+      "fetchedAt": "2026-12-15T00:21:11+08:00",
+      "sourceType": "gov",
+      "sourceUrl": "https://www.gov.cn/zhengce/2021-12/25/content_5712882.htm",
+      "sourceVersion": {
+        "url": "https://www.gov.cn/zhengce/2021-12/25/content_5712882.htm"
+      }
+    },
+    "900108": {
+      "id": 900108,
+      "title": "中华人民共和国道路交通安全法",
+      "subjectId": 900001,
+      "subjectTitle": "公安",
+      "hash": "80eb4643c539f2a4cdae3af6c5d79bb83c43cc18acfb7e7ea4d6e08368c2ff77",
+      "chars": 16340,
+      "chapters": 8,
+      "fetchedAt": "2026-12-15T00:21:11+08:00",
+      "sourceType": "flk",
+      "sourceUrl": "https://flk.npc.gov.cn/",
+      "sourceVersion": {
+        "bbbs": "ff8081817ab231eb017abd617ef70519",
+        "gbrq": "2021-04-29",
+        "sxrq": "2021-04-29",
+        "sxx": 3
+      }
+    },
+    "900109": {
+      "id": 900109,
+      "title": "中华人民共和国道路交通安全法实施条例",
+      "subjectId": 900001,
+      "subjectTitle": "公安",
+      "hash": "a3753b6279867039a9c7ebed3c6128d0f1088c1ebd0414e50366afd4ae0d0b96",
+      "chars": 15796,
+      "chapters": 8,
+      "fetchedAt": "2026-12-15T00:21:11+08:00",
+      "sourceType": "flk",
+      "sourceUrl": "https://flk.npc.gov.cn/",
+      "sourceVersion": {
+        "bbbs": "ff8080816f3cbb3c016f40f566c10e23",
+        "gbrq": "2017-10-07",
+        "sxrq": "2017-10-07",
+        "sxx": 3
+      }
+    },
+    "900110": {
+      "id": 900110,
+      "title": "道路交通事故处理程序规定",
+      "subjectId": 900001,
+      "subjectTitle": "公安",
+      "hash": "60701f012e08d5004f4dfb3a81807726491c2c72c77d9fe861f83d0d522f92ee",
+      "chars": 18235,
+      "chapters": 12,
+      "fetchedAt": "2026-12-15T00:21:11+08:00",
+      "sourceType": "gov",
+      "sourceUrl": "https://www.gov.cn/zhengce/2021-12/25/content_5712900.htm",
+      "sourceVersion": {
+        "url": "https://www.gov.cn/zhengce/2021-12/25/content_5712900.htm"
+      }
+    },
+    "900111": {
+      "id": 900111,
+      "title": "机动车驾驶证申领和使用规定",
+      "subjectId": 900001,
+      "subjectTitle": "公安",
+      "hash": "2d8fdff61b3b69a85dff76e21d56f450f56503beb1f688e66e7ca58c4d59913e",
+      "chars": 23544,
+      "chapters": 7,
+      "fetchedAt": "2026-12-15T00:21:11+08:00",
+      "sourceType": "gazette",
+      "sourceUrl": "https://www.gov.cn/gongbao/2025/issue_11866/202502/content_7004031.html",
+      "sourceVersion": {
+        "url": "https://www.gov.cn/gongbao/2025/issue_11866/202502/content_7004031.html"
+      }
+    },
+    "900112": {
+      "id": 900112,
+      "title": "机动车登记规定",
+      "subjectId": 900001,
+      "subjectTitle": "公安",
+      "hash": "d6a4b32ddd343237e742e154866340c622466e3e13f16f9d8122610626e3fe79",
+      "chars": 22159,
+      "chapters": 7,
+      "fetchedAt": "2026-12-15T00:21:11+08:00",
+      "sourceType": "gov",
+      "sourceUrl": "https://www.gov.cn/zhengce/2021-12/27/content_5712879.htm",
+      "sourceVersion": {
+        "url": "https://www.gov.cn/zhengce/2021-12/27/content_5712879.htm"
+      }
+    },
+    "900113": {
+      "id": 900113,
+      "title": "中华人民共和国居民身份证法",
+      "subjectId": 900001,
+      "subjectTitle": "公安",
+      "hash": "e1570c98a8f55d10b0e0bebef6655b21d57c1ec7dbc80b63c9d5cc986af774ff",
+      "chars": 3390,
+      "chapters": 5,
+      "fetchedAt": "2026-12-15T00:21:11+08:00",
+      "sourceType": "flk",
+      "sourceUrl": "https://flk.npc.gov.cn/",
+      "sourceVersion": {
+        "bbbs": "2c909fdd678bf17901678bf736e30627",
+        "gbrq": "2011-10-29",
+        "sxrq": "2012-01-01",
+        "sxx": 3
+      }
+    },
+    "900114": {
+      "id": 900114,
+      "title": "中华人民共和国户口登记条例",
+      "subjectId": 900001,
+      "subjectTitle": "公安",
+      "hash": "d2c54f19fefafb15bd72c02d6af15fb2838eb72064089d1f82d0bd7b8f81e6cd",
+      "chars": 2506,
+      "chapters": 1,
+      "fetchedAt": "2026-12-15T00:21:11+08:00",
+      "sourceType": "flk",
+      "sourceUrl": "https://flk.npc.gov.cn/",
+      "sourceVersion": {
+        "bbbs": "2c909fdd678bf17901678bf8a7250b77",
+        "gbrq": "1958-01-09",
+        "sxrq": "1958-01-09",
+        "sxx": 3
+      }
+    },
+    "900115": {
+      "id": 900115,
+      "title": "中华人民共和国出境入境管理法",
+      "subjectId": 900001,
+      "subjectTitle": "公安",
+      "hash": "998a64fdc55214136296e4bdee2537c143f5574ae7c2d756face6c1c7aaab00a",
+      "chars": 12616,
+      "chapters": 8,
+      "fetchedAt": "2026-12-15T00:21:11+08:00",
+      "sourceType": "flk",
+      "sourceUrl": "https://flk.npc.gov.cn/",
+      "sourceVersion": {
+        "bbbs": "2c909fdd678bf17901678bf73ebd064f",
+        "gbrq": "2012-06-30",
+        "sxrq": "2013-07-01",
+        "sxx": 3
+      }
+    },
+    "900116": {
+      "id": 900116,
+      "title": "中华人民共和国护照法",
+      "subjectId": 900001,
+      "subjectTitle": "公安",
+      "hash": "829750e60bab7e1576a7edb7c613c8f9476bb0c4c8874bc5a30c66e6c9be0ac0",
+      "chars": 2948,
+      "chapters": 1,
+      "fetchedAt": "2026-12-15T00:21:11+08:00",
+      "sourceType": "flk",
+      "sourceUrl": "https://flk.npc.gov.cn/",
+      "sourceVersion": {
+        "bbbs": "2c909fdd678bf17901678bf63ac5032f",
+        "gbrq": "2006-04-29",
+        "sxrq": "2007-01-01",
+        "sxx": 3
+      }
+    },
+    "900117": {
+      "id": 900117,
+      "title": "中华人民共和国禁毒法",
+      "subjectId": 900001,
+      "subjectTitle": "公安",
+      "hash": "73129d0ec60ac8d42135422c26afb63d909199676fb5c63d047f6404c5c526e3",
+      "chars": 7632,
+      "chapters": 7,
+      "fetchedAt": "2026-12-15T00:21:11+08:00",
+      "sourceType": "flk",
+      "sourceUrl": "https://flk.npc.gov.cn/",
+      "sourceVersion": {
+        "bbbs": "2c909fdd678bf17901678bf64d550393",
+        "gbrq": "2007-12-29",
+        "sxrq": "2008-06-01",
+        "sxx": 3
+      }
+    },
+    "900118": {
+      "id": 900118,
+      "title": "戒毒条例",
+      "subjectId": 900001,
+      "subjectTitle": "公安",
+      "hash": "c94d9ab02133b127629b185de14486c1b96777e15912994554c62e7e9c731035",
+      "chars": 5808,
+      "chapters": 7,
+      "fetchedAt": "2026-12-15T00:21:11+08:00",
+      "sourceType": "flk",
+      "sourceUrl": "https://flk.npc.gov.cn/",
+      "sourceVersion": {
+        "bbbs": "ff808181a22bcb4901a23ac872793e08",
+        "gbrq": "2026-10-29",
+        "sxrq": "2026-10-29",
+        "sxx": 3
+      }
+    },
+    "900119": {
+      "id": 900119,
+      "title": "中华人民共和国反电信网络诈骗法",
+      "subjectId": 900001,
+      "subjectTitle": "公安",
+      "hash": "9bbee1c49fcf4b295a26bb60fe5e28f483fee65af75881a430a9369215f37184",
+      "chars": 8591,
+      "chapters": 7,
+      "fetchedAt": "2026-12-15T00:21:11+08:00",
+      "sourceType": "flk",
+      "sourceUrl": "https://flk.npc.gov.cn/",
+      "sourceVersion": {
+        "bbbs": "ff80818182cf5c220182fd54401023d6",
+        "gbrq": "2022-09-02",
+        "sxrq": "2022-12-01",
+        "sxx": 3
+      }
+    },
+    "900120": {
+      "id": 900120,
+      "title": "中华人民共和国网络安全法",
+      "subjectId": 900001,
+      "subjectTitle": "公安",
+      "hash": "d4e5a7e99856d690621a660dc64bdbf8881650c32aa3b6058f091046cf911ece",
+      "chars": 11063,
+      "chapters": 7,
+      "fetchedAt": "2026-12-15T00:21:11+08:00",
+      "sourceType": "flk",
+      "sourceUrl": "https://flk.npc.gov.cn/",
+      "sourceVersion": {
+        "bbbs": "021e7d7684474107b8f3febbb1c4f8b5",
+        "gbrq": "2025-10-28",
+        "sxrq": "2026-01-01",
+        "sxx": 3
+      }
+    },
+    "900121": {
+      "id": 900121,
+      "title": "中华人民共和国数据安全法",
+      "subjectId": 900001,
+      "subjectTitle": "公安",
+      "hash": "fcd28395784c9b31e40e0c24ffaefb47fa391aa4b33baf01cf82dede06451954",
+      "chars": 5630,
+      "chapters": 7,
+      "fetchedAt": "2026-12-15T00:21:11+08:00",
+      "sourceType": "flk",
+      "sourceUrl": "https://flk.npc.gov.cn/",
+      "sourceVersion": {
+        "bbbs": "ff80818179f5e0800179f885c7e70392",
+        "gbrq": "2021-06-10",
+        "sxrq": "2021-09-01",
+        "sxx": 3
+      }
+    },
+    "900122": {
+      "id": 900122,
+      "title": "中华人民共和国枪支管理法",
+      "subjectId": 900001,
+      "subjectTitle": "公安",
+      "hash": "09bf39c04f6c67f15286f3a1dfba2cf7926e28d58695cdcd812cfbaaeff7f938",
+      "chars": 5944,
+      "chapters": 8,
+      "fetchedAt": "2026-12-15T00:21:11+08:00",
+      "sourceType": "flk",
+      "sourceUrl": "https://flk.npc.gov.cn/",
+      "sourceVersion": {
+        "bbbs": "2c909fdd678bf17901678bf78e01078f",
+        "gbrq": "2015-04-24",
+        "sxrq": "2015-04-24",
+        "sxx": 3
+      }
+    },
+    "900123": {
+      "id": 900123,
+      "title": "民用爆炸物品安全管理条例",
+      "subjectId": 900001,
+      "subjectTitle": "公安",
+      "hash": "af1407bb3c723b96763b4aac17f4aab0ce5d7448383ab626d858dd81190ee1be",
+      "chars": 9210,
+      "chapters": 8,
+      "fetchedAt": "2026-12-15T00:21:11+08:00",
+      "sourceType": "flk",
+      "sourceUrl": "https://flk.npc.gov.cn/",
+      "sourceVersion": {
+        "bbbs": "ff8080816f3cbb3c016f4136f7ed1d4f",
+        "gbrq": "2014-07-29",
+        "sxrq": null,
+        "sxx": 3
+      }
+    },
+    "900124": {
+      "id": 900124,
+      "title": "烟花爆竹安全管理条例",
+      "subjectId": 900001,
+      "subjectTitle": "公安",
+      "hash": "1fa87a0bfae57e3f6fa02caf633dce334b7d07c601b256714b7e1a603cc51367",
+      "chars": 6500,
+      "chapters": 7,
+      "fetchedAt": "2026-12-15T00:21:11+08:00",
+      "sourceType": "flk",
+      "sourceUrl": "https://flk.npc.gov.cn/",
+      "sourceVersion": {
+        "bbbs": "ff8080816f3cbb3c016f412facb71bbb",
+        "gbrq": "2016-02-06",
+        "sxrq": null,
+        "sxx": 3
+      }
+    },
+    "900125": {
+      "id": 900125,
+      "title": "危险化学品安全管理条例",
+      "subjectId": 900001,
+      "subjectTitle": "公安",
+      "hash": "2440b76e0ccc1aa7c80e26449fb6399da35fac56df897c1080c03523dc9f1143",
+      "chars": 21146,
+      "chapters": 8,
+      "fetchedAt": "2026-12-15T00:21:11+08:00",
+      "sourceType": "flk",
+      "sourceUrl": "https://flk.npc.gov.cn/",
+      "sourceVersion": {
+        "bbbs": "ff8080816f3cbb3c016f4087cdcc03d9",
+        "gbrq": "2013-12-07",
+        "sxrq": null,
+        "sxx": 3
+      }
+    },
+    "900126": {
+      "id": 900126,
+      "title": "娱乐场所管理条例",
+      "subjectId": 900001,
+      "subjectTitle": "公安",
+      "hash": "7fd22021a63d17e244048472d9137b945d8a82c28d0ba8a22c7ca548f919fe4e",
+      "chars": 6792,
+      "chapters": 6,
+      "fetchedAt": "2026-12-15T00:21:11+08:00",
+      "sourceType": "flk",
+      "sourceUrl": "https://flk.npc.gov.cn/",
+      "sourceVersion": {
+        "bbbs": "ff808081777d07c50177b8bcef5c37d5",
+        "gbrq": "2020-11-29",
+        "sxrq": "2020-11-29",
+        "sxx": 3
+      }
+    },
+    "900127": {
+      "id": 900127,
+      "title": "旅馆业治安管理办法",
+      "subjectId": 900001,
+      "subjectTitle": "公安",
+      "hash": "52645058bd6faf47c6a5a25f29bfa9d922efeef97717f6ec2cf88eaf0da83f9b",
+      "chars": 1642,
+      "chapters": 1,
+      "fetchedAt": "2026-12-15T00:21:11+08:00",
+      "sourceType": "flk",
+      "sourceUrl": "https://flk.npc.gov.cn/",
+      "sourceVersion": {
+        "bbbs": "ff80818180e0a61301811e2624a51e9a",
+        "gbrq": "2022-03-29",
+        "sxrq": "2022-05-01",
+        "sxx": 3
+      }
+    },
+    "900128": {
+      "id": 900128,
+      "title": "保安服务管理条例",
+      "subjectId": 900001,
+      "subjectTitle": "公安",
+      "hash": "6ddb5c173cf10a32e1717a420844b3e3944ca10475d3d8360acd80e90c794699",
+      "chars": 7273,
+      "chapters": 9,
+      "fetchedAt": "2026-12-15T00:21:11+08:00",
+      "sourceType": "flk",
+      "sourceUrl": "https://flk.npc.gov.cn/",
+      "sourceVersion": {
+        "bbbs": "ff80818180e0a44101811e02f73c12bf",
+        "gbrq": "2022-03-29",
+        "sxrq": "2022-05-01",
+        "sxx": 3
+      }
+    },
+    "900129": {
+      "id": 900129,
+      "title": "中华人民共和国反恐怖主义法",
+      "subjectId": 900001,
+      "subjectTitle": "公安",
+      "hash": "93e981c446b9c3daffb3e4a4b35ac3e5b51c1e2e5baa3f6a814a0d928cbd44b3",
+      "chars": 15300,
+      "chapters": 10,
+      "fetchedAt": "2026-12-15T00:21:11+08:00",
+      "sourceType": "flk",
+      "sourceUrl": "https://flk.npc.gov.cn/",
+      "sourceVersion": {
+        "bbbs": "2c909fdd678bf17901678bf7f30a087f",
+        "gbrq": "2018-04-27",
+        "sxrq": "2018-04-27",
+        "sxx": 3
+      }
+    },
+    "900130": {
+      "id": 900130,
+      "title": "中华人民共和国集会游行示威法",
+      "subjectId": 900001,
+      "subjectTitle": "公安",
+      "hash": "913e707f9b3193da9d7782aba68cfd775a0f095d3edf0e4b5a876d1f80883518",
+      "chars": 3877,
+      "chapters": 5,
+      "fetchedAt": "2026-12-15T00:21:11+08:00",
+      "sourceType": "flk",
+      "sourceUrl": "https://flk.npc.gov.cn/",
+      "sourceVersion": {
+        "bbbs": "2c909fdd678bf17901678bf6a98a04dd",
+        "gbrq": "2009-08-27",
+        "sxrq": "2009-08-27",
+        "sxx": 3
+      }
+    },
+    "900131": {
+      "id": 900131,
+      "title": "中华人民共和国未成年人保护法",
+      "subjectId": 900001,
+      "subjectTitle": "公安",
+      "hash": "ff5835f14e34596b66af388990cfcf6030526c6d84e64a48f325df8072d6704b",
+      "chars": 17299,
+      "chapters": 9,
+      "fetchedAt": "2026-12-15T00:21:11+08:00",
+      "sourceType": "flk",
+      "sourceUrl": "https://flk.npc.gov.cn/",
+      "sourceVersion": {
+        "bbbs": "ff8081818f197cf001905e567af635a0",
+        "gbrq": "2024-04-26",
+        "sxrq": "2024-04-26",
+        "sxx": 3
+      }
+    },
+    "900132": {
+      "id": 900132,
+      "title": "中华人民共和国预防未成年人犯罪法",
+      "subjectId": 900001,
+      "subjectTitle": "公安",
+      "hash": "5ba04ec5488f6771a581493c37caf0296f97c3d8bb647691d8c0a5fbd76c70dd",
+      "chars": 7839,
+      "chapters": 7,
+      "fetchedAt": "2026-12-15T00:21:11+08:00",
+      "sourceType": "flk",
+      "sourceUrl": "https://flk.npc.gov.cn/",
+      "sourceVersion": {
+        "bbbs": "ff80808175265dd40176a88c218f2853",
+        "gbrq": "2020-12-26",
+        "sxrq": "2021-06-01",
+        "sxx": 3
+      }
+    },
+    "900133": {
+      "id": 900133,
+      "title": "中华人民共和国突发事件应对法",
+      "subjectId": 900001,
+      "subjectTitle": "公安",
+      "hash": "f5ca74f1f1dea8a6563c4800db219112fa9468f24bc03d0f709a0981de682c55",
+      "chars": 15831,
+      "chapters": 8,
+      "fetchedAt": "2026-12-15T00:21:11+08:00",
+      "sourceType": "flk",
+      "sourceUrl": "https://flk.npc.gov.cn/",
+      "sourceVersion": {
+        "bbbs": "ff8081818d6a424b01905f13edba2efb",
+        "gbrq": "2024-06-28",
+        "sxrq": "2024-11-01",
+        "sxx": 3
+      }
+    },
+    "900201": {
+      "id": 900201,
+      "title": "信访工作条例",
+      "subjectId": 900002,
+      "subjectTitle": "信访",
+      "hash": "a2fe731c9ab8438c18bc386d9c59231c0d9b6821ea792c04bbc1b82379614654",
+      "chars": 9701,
+      "chapters": 6,
+      "fetchedAt": "2026-12-15T00:21:11+08:00",
+      "sourceType": "gjxfj",
+      "sourceUrl": "https://www.gjxfj.gov.cn/2022-04/08/c_1310549186.htm",
+      "sourceVersion": {
+        "url": "https://www.gjxfj.gov.cn/2022-04/08/c_1310549186.htm"
+      }
+    },
+    "900202": {
+      "id": 900202,
+      "title": "依法分类处理信访诉求工作规则",
+      "subjectId": 900002,
+      "subjectTitle": "信访",
+      "hash": "cb008fd19b8f7a8c1293729b942905024cccea4236abee0dd89d690c8b76c563",
+      "chars": 2679,
+      "chapters": 1,
+      "fetchedAt": "2026-12-15T00:21:11+08:00",
+      "sourceType": "gjxfj",
+      "sourceUrl": "https://www.gjxfj.gov.cn/2022-07/01/c_1211663283.htm",
+      "sourceVersion": {
+        "url": "https://www.gjxfj.gov.cn/2022-07/01/c_1211663283.htm"
+      }
+    },
+    "900203": {
+      "id": 900203,
+      "title": "信访事项办理群众满意度评价工作办法（试行）",
+      "subjectId": 900002,
+      "subjectTitle": "信访",
+      "hash": "ad70e640f3c596be582be18001ec9ada9389158ed8bb944a58861cdd6cc1735f",
+      "chars": 2087,
+      "chapters": 1,
+      "fetchedAt": "2026-12-15T00:21:11+08:00",
+      "sourceType": "gjxfj",
+      "sourceUrl": "https://www.gjxfj.gov.cn/2022-06/07/c_1310616142.htm",
+      "sourceVersion": {
+        "url": "https://www.gjxfj.gov.cn/2022-06/07/c_1310616142.htm"
+      }
+    },
+    "900204": {
+      "id": 900204,
+      "title": "中华人民共和国土地管理法",
+      "subjectId": 900002,
+      "subjectTitle": "信访",
+      "hash": "56f57b2b4c00d4ead666e03fff55226086dad9574de076b6947feed00f1f2353",
+      "chars": 13558,
+      "chapters": 8,
+      "fetchedAt": "2026-12-15T00:21:11+08:00",
+      "sourceType": "flk",
+      "sourceUrl": "https://flk.npc.gov.cn/",
+      "sourceVersion": {
+        "bbbs": "ff8080816f3cbb3c016f4626903427fc",
+        "gbrq": "2019-08-26",
+        "sxrq": "2020-01-01",
+        "sxx": 3
+      }
+    },
+    "900205": {
+      "id": 900205,
+      "title": "中华人民共和国土地管理法实施条例",
+      "subjectId": 900002,
+      "subjectTitle": "信访",
+      "hash": "33cedb57e8c0a4b2498fe810cccabdce54a882a47d8de0d4ca4084201be9e1f9",
+      "chars": 9911,
+      "chapters": 7,
+      "fetchedAt": "2026-12-15T00:21:11+08:00",
+      "sourceType": "flk",
+      "sourceUrl": "https://flk.npc.gov.cn/",
+      "sourceVersion": {
+        "bbbs": "ff8081817b63b895017b7b071b6843c0",
+        "gbrq": "2021-07-02",
+        "sxrq": "2021-09-01",
+        "sxx": 3
+      }
+    },
+    "900206": {
+      "id": 900206,
+      "title": "国有土地上房屋征收与补偿条例",
+      "subjectId": 900002,
+      "subjectTitle": "信访",
+      "hash": "902ff3ff51cc6ca506a7b42ff00ced85185f6161fcc4514cc801e1ddcd13a5bf",
+      "chars": 4435,
+      "chapters": 5,
+      "fetchedAt": "2026-12-15T00:21:11+08:00",
+      "sourceType": "flk",
+      "sourceUrl": "https://flk.npc.gov.cn/",
+      "sourceVersion": {
+        "bbbs": "ff8080816f3cbb3c016f40fa642a0f58",
+        "gbrq": "2011-01-21",
+        "sxrq": null,
+        "sxx": 3
+      }
+    },
+    "900207": {
+      "id": 900207,
+      "title": "中华人民共和国城乡规划法",
+      "subjectId": 900002,
+      "subjectTitle": "信访",
+      "hash": "b7276a0c9a3318853e78f88dcbed46ebc07282423c22b14d4cb06f178d4784c4",
+      "chars": 9761,
+      "chapters": 7,
+      "fetchedAt": "2026-12-15T00:21:11+08:00",
+      "sourceType": "flk",
+      "sourceUrl": "https://flk.npc.gov.cn/",
+      "sourceVersion": {
+        "bbbs": "ff8080816f135f46016f216129dd1a92",
+        "gbrq": "2019-04-23",
+        "sxrq": "2019-04-23",
+        "sxx": 3
+      }
+    },
+    "900208": {
+      "id": 900208,
+      "title": "中华人民共和国劳动法",
+      "subjectId": 900002,
+      "subjectTitle": "信访",
+      "hash": "d856c77f06a48b06bde451815a0911594159b4e86c8e1cddd00f3f8582862b79",
+      "chars": 8685,
+      "chapters": 13,
+      "fetchedAt": "2026-12-15T00:21:11+08:00",
+      "sourceType": "flk",
+      "sourceUrl": "https://flk.npc.gov.cn/",
+      "sourceVersion": {
+        "bbbs": "ff8080816f135f46016f20f16ee11737",
+        "gbrq": "2018-12-29",
+        "sxrq": "2018-12-29",
+        "sxx": 3
+      }
+    },
+    "900209": {
+      "id": 900209,
+      "title": "中华人民共和国劳动合同法",
+      "subjectId": 900002,
+      "subjectTitle": "信访",
+      "hash": "d8f793ad35cbe08a2171db895ef684d9ed8d330e397d4eb28d95b0bbadae0e95",
+      "chars": 12056,
+      "chapters": 8,
+      "fetchedAt": "2026-12-15T00:21:11+08:00",
+      "sourceType": "flk",
+      "sourceUrl": "https://flk.npc.gov.cn/",
+      "sourceVersion": {
+        "bbbs": "2c909fdd678bf17901678bf74d7106b3",
+        "gbrq": "2012-12-28",
+        "sxrq": "2013-07-01",
+        "sxx": 3
+      }
+    },
+    "900210": {
+      "id": 900210,
+      "title": "中华人民共和国劳动争议调解仲裁法",
+      "subjectId": 900002,
+      "subjectTitle": "信访",
+      "hash": "e5e40bc0841549bb28749ed045091c30e3cfc7b3c9c6f2fe2f564c49a0beda02",
+      "chars": 5753,
+      "chapters": 4,
+      "fetchedAt": "2026-12-15T00:21:11+08:00",
+      "sourceType": "flk",
+      "sourceUrl": "https://flk.npc.gov.cn/",
+      "sourceVersion": {
+        "bbbs": "2c909fdd678bf17901678bf64f28039d",
+        "gbrq": "2007-12-29",
+        "sxrq": "2008-05-01",
+        "sxx": 3
+      }
+    },
+    "900211": {
+      "id": 900211,
+      "title": "保障农民工工资支付条例",
+      "subjectId": 900002,
+      "subjectTitle": "信访",
+      "hash": "e0e01ae43be4f4b1196d2b22ff55c935a350919befe7111e36817a9b6546629c",
+      "chars": 8115,
+      "chapters": 7,
+      "fetchedAt": "2026-12-15T00:21:11+08:00",
+      "sourceType": "flk",
+      "sourceUrl": "https://flk.npc.gov.cn/",
+      "sourceVersion": {
+        "bbbs": "ff808081774c7a3d01776c41674315b2",
+        "gbrq": "2019-12-30",
+        "sxrq": "2020-05-01",
+        "sxx": 3
+      }
+    },
+    "900212": {
+      "id": 900212,
+      "title": "中华人民共和国社会保险法",
+      "subjectId": 900002,
+      "subjectTitle": "信访",
+      "hash": "1a804e7c7965f106e441bfdad02ed53e3befc6430c0b5181f8540f6698ca17ce",
+      "chars": 10620,
+      "chapters": 12,
+      "fetchedAt": "2026-12-15T00:21:11+08:00",
+      "sourceType": "flk",
+      "sourceUrl": "https://flk.npc.gov.cn/",
+      "sourceVersion": {
+        "bbbs": "ff8080816f135f46016f210989b9179a",
+        "gbrq": "2018-12-29",
+        "sxrq": "2018-12-29",
+        "sxx": 3
+      }
+    },
+    "900213": {
+      "id": 900213,
+      "title": "中华人民共和国环境保护法",
+      "subjectId": 900002,
+      "subjectTitle": "信访",
+      "hash": "29b7d7b4bf7edb3ea28471a8f1f6a24e6cf9bcbbd70c873a351e757c595c205a",
+      "chars": 8476,
+      "chapters": 7,
+      "fetchedAt": "2026-12-15T00:21:11+08:00",
+      "sourceType": "flk",
+      "sourceUrl": "https://flk.npc.gov.cn/",
+      "sourceVersion": {
+        "bbbs": "2c909fdd678bf17901678bf76c1d0717",
+        "gbrq": "2014-04-24",
+        "sxrq": "2015-01-01",
+        "sxx": 1
+      }
+    },
+    "900214": {
+      "id": 900214,
+      "title": "中华人民共和国农村土地承包法",
+      "subjectId": 900002,
+      "subjectTitle": "信访",
+      "hash": "266964f7fa31881a0f1bd204bfe71e90d2207491547c6256c4e301c332ac120b",
+      "chars": 7083,
+      "chapters": 5,
+      "fetchedAt": "2026-12-15T00:21:11+08:00",
+      "sourceType": "flk",
+      "sourceUrl": "https://flk.npc.gov.cn/",
+      "sourceVersion": {
+        "bbbs": "ff8080816f135f46016f2104531f1774",
+        "gbrq": "2018-12-29",
+        "sxrq": "2019-01-01",
+        "sxx": 3
+      }
+    },
+    "900215": {
+      "id": 900215,
+      "title": "中华人民共和国退役军人保障法",
+      "subjectId": 900002,
+      "subjectTitle": "信访",
+      "hash": "b4f909295a5ab212d295d7ce1e0d1b8df23d978bd85649d02465be2e12bdcbee",
+      "chars": 8794,
+      "chapters": 10,
+      "fetchedAt": "2026-12-15T00:21:11+08:00",
+      "sourceType": "flk",
+      "sourceUrl": "https://flk.npc.gov.cn/",
+      "sourceVersion": {
+        "bbbs": "ff80808175265dd40175d58c08410310",
+        "gbrq": "2020-11-11",
+        "sxrq": "2021-01-01",
+        "sxx": 3
+      }
+    }
+  }
+}

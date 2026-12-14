@@ -740,6 +740,8 @@ mark.hl {
   letter-spacing: 0.02em;
 }
 .chip b { font-weight: 600; color: var(--ink); }
+.chip-warn { border-color: #e3b7aa; background: #fff5f0; color: #9c3b25; }
+.chip-warn b { color: #9c3b25; }
 
 .rule {
   height: 1px;

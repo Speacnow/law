@@ -68,31 +68,100 @@
 
   /* ---------------- 数据装载 ---------------- */
 
+  function fetchJsonFile(url) {
+    return fetch(url, { cache: "no-cache" }).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    });
+  }
+
+  function loadOfficialCatalog() {
+    if (window.OFFICIAL_LAW_CATALOG) return Promise.resolve(window.OFFICIAL_LAW_CATALOG);
+    return fetchJsonFile("data/official-catalog.json").catch(function () {
+      return null;
+    });
+  }
+
+  function mergeCatalogs(base, official) {
+    if (!base) return official || null;
+    if (!official || !official.subjects || !official.subjects.length) return base;
+    var meta = Object.assign({}, base.meta || {});
+    var subjects = (base.subjects || []).slice();
+    var seen = Object.create(null);
+    subjects.forEach(function (subject) { seen[subject.id] = true; });
+    official.subjects.forEach(function (subject) {
+      if (!seen[subject.id]) {
+        subjects.push(subject);
+        seen[subject.id] = true;
+      }
+    });
+    subjects.sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
+    meta.subjectCount = subjects.length;
+    meta.lawCount = subjects.reduce(function (n, subject) {
+      return n + ((subject.laws && subject.laws.length) || 0);
+    }, 0);
+    if (official.meta && official.meta.generatedAt &&
+        (!meta.generatedAt || official.meta.generatedAt > meta.generatedAt)) {
+      meta.generatedAt = official.meta.generatedAt;
+    }
+    return { meta: meta, subjects: subjects };
+  }
+
   function loadCatalog() {
-    if (window.LAW_CATALOG) return Promise.resolve(window.LAW_CATALOG);
-    return fetch("data/catalog.json", { cache: "no-cache" })
+    var basePromise;
+    if (window.LAW_CATALOG) {
+      basePromise = Promise.resolve(window.LAW_CATALOG);
+    } else {
+      basePromise = fetchJsonFile("data/catalog.json").catch(function () {
+        return null;
+      });
+    }
+    return basePromise.then(function (base) {
+      if (!base) return null;
+      return loadOfficialCatalog().then(function (official) {
+        return mergeCatalogs(base, official);
+      });
+    });
+  }
+
+  function loadCatalogFiles() {
+    var suffix = "?_=" + Date.now();
+    var basePromise = fetch("data/catalog.json" + suffix, { cache: "no-store" })
+      .then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      });
+    var officialPromise = fetch("data/official-catalog.json" + suffix, { cache: "no-store" })
       .then(function (r) {
         if (!r.ok) throw new Error("HTTP " + r.status);
         return r.json();
       })
-      .catch(function () {
-        return null;
-      });
+      .catch(function () { return null; });
+    return Promise.all([basePromise, officialPromise]).then(function (pair) {
+      return mergeCatalogs(pair[0], pair[1]);
+    });
   }
 
   function loadLastCheck() {
-    return fetch("data/last-check.json", { cache: "no-cache" })
-      .then(function (r) {
-        if (!r.ok) throw new Error("HTTP " + r.status);
-        return r.json();
-      })
-      .then(function (data) {
-        state.lastCheck = data || null;
-        return state.lastCheck;
-      })
-      .catch(function () {
+    var basePromise = fetchJsonFile("data/last-check.json").catch(function () { return null; });
+    var officialPromise = fetchJsonFile("data/official-last-check.json").catch(function () { return null; });
+    return Promise.all([basePromise, officialPromise]).then(function (pair) {
+      var base = pair[0] || null;
+      var official = pair[1] || null;
+      if (!base && !official) {
+        state.lastCheck = null;
         return null;
-      });
+      }
+      var merged = Object.assign({}, base || {});
+      if (official && official.checkedAt) {
+        merged.officialCheckedAt = official.checkedAt;
+        if (!merged.checkedAt || official.checkedAt > merged.checkedAt) {
+          merged.checkedAt = official.checkedAt;
+        }
+      }
+      state.lastCheck = merged;
+      return merged;
+    }).catch(function () { return null; });
   }
 
   function refreshLastCheck() {
@@ -517,6 +586,9 @@
     if (groups) {
       metaChips += '<span class="chip">编 · <b>' + groups + "</b></span>";
     }
+    if (law.sourceStatus && law.sourceStatus !== "现行有效") {
+      metaChips += '<span class="chip chip-warn">状态 · <b>' + escapeHtml(law.sourceStatus) + "</b></span>";
+    }
     metaChips += '<span class="chip">编号 · <b>' + law.id + "</b></span>";
 
     el.content.innerHTML =
@@ -540,7 +612,8 @@
     }
 
     var wanted = law.id;
-    fetch("data/laws/" + law.id + ".json", { cache: "no-cache" })
+    var contentUrl = law.contentPath || ("data/laws/" + law.id + ".json");
+    fetch(contentUrl, { cache: "no-cache" })
       .then(function (r) {
         if (!r.ok) throw new Error("HTTP " + r.status);
         return r.json();
@@ -715,6 +788,12 @@
     setSyncing(false);
 
     var payload = diffToastPayload(res.diff, catalog.meta, res.info);
+    var official = res && res.official;
+    if (official && official.ok && official.changed) {
+      payload.unchanged = false;
+      payload.body += "<br>公安 / 信访官方数据已更新";
+      payload.detailsSummary = payload.detailsSummary || "查看详情";
+    }
     toast({
       type: payload.unchanged ? "info" : "ok",
       title: payload.unchanged ? "已是最新版本" : "同步完成",
@@ -729,7 +808,7 @@
     if (state.syncing) return;
     setSyncing(true);
 
-    apiFetch(CONFIG.syncEndpoint || "api/update", { method: "POST" }, 90000)
+    apiFetch(CONFIG.syncEndpoint || "api/update", { method: "POST" }, 300000)
       .then(function (r) {
         var ct = r.headers.get("content-type") || "";
         if (ct.indexOf("json") === -1) {
@@ -749,10 +828,10 @@
           waitForDeploy(res);
           return;
         }
-        // 服务端已写回文件, 这里重新读取以保证页面与文件一致
-        return fetch("data/catalog.json?_=" + Date.now(), { cache: "no-store" })
-          .then(function (r) { return r.json(); })
-          .then(function (catalog) { applySyncedCatalog(catalog, res); });
+        // 服务端已写回文件, 这里重新读取两套目录以保证页面与文件一致
+        return loadCatalogFiles().then(function (catalog) {
+          applySyncedCatalog(catalog, res);
+        });
       })
       .catch(function (err) {
         setSyncing(false);
@@ -799,10 +878,9 @@
         return;
       }
       setTimeout(function () {
-        fetch("data/catalog.json?_=" + Date.now(), { cache: "no-store" })
-          .then(function (r) { return r.json(); })
+        loadCatalogFiles()
           .then(function (catalog) {
-            var at = (catalog.meta && catalog.meta.generatedAt) || "";
+            var at = (catalog && catalog.meta && catalog.meta.generatedAt) || "";
             if (at && at !== before) applySyncedCatalog(catalog, res);
             else poll();
           })
