@@ -97,7 +97,7 @@
 
   function refreshLastCheck() {
     return loadLastCheck().then(function () {
-      renderFooter();
+      renderUpdateInfo();
     });
   }
 
@@ -124,21 +124,47 @@
       " " + p(d.getHours()) + ":" + p(d.getMinutes());
   }
 
-  function renderFooter() {
+  function renderUpdateInfo() {
+    if (!el.detailBody) return;
     var meta = state.catalog && state.catalog.meta;
-    if (!meta) return;
+    if (!meta) {
+      el.detailBody.innerHTML = '<div class="detail-line">数据尚未加载</div>';
+      return;
+    }
     var check = state.lastCheck;
-    el.sidebarFoot.innerHTML =
-      (check && check.checkedAt
-        ? '<span class="foot-line">上次核对 ' + formatTime(check.checkedAt) + "</span>"
-        : "") +
-      '<span class="foot-line">源站版本 ' + escapeHtml(meta.upstreamVersion || "—") + "</span>" +
-      '<span class="foot-line">更新于 ' + formatTime(meta.generatedAt) +
-      " · " + meta.subjectCount + " 学科 / " + meta.lawCount + " 部</span>";
-    el.sidebarFoot.title =
-      "「上次核对」是最近一次与源站逐条比对正文的时间，每天 06:00 自动核对。\n" +
-      "「更新于」是正文最后一次发生实际变化的时间。\n" +
-      "「源站版本」由源站提供；即使源站不升版本号，我们也会全量比对正文。";
+    var lines = [];
+    if (check && check.checkedAt) {
+      lines.push(
+        '<div class="detail-line"><span class="detail-label">上次核对</span>' +
+        '<span class="detail-value">' + escapeHtml(formatTime(check.checkedAt)) + "</span></div>"
+      );
+    }
+    lines.push(
+      '<div class="detail-line"><span class="detail-label">源站版本</span>' +
+      '<span class="detail-value">' + escapeHtml(meta.upstreamVersion || "—") + "</span></div>"
+    );
+    lines.push(
+      '<div class="detail-line"><span class="detail-label">更新于</span>' +
+      '<span class="detail-value">' + escapeHtml(formatTime(meta.generatedAt)) +
+      " · " + meta.subjectCount + " 学科 / " + meta.lawCount + " 部</span></div>"
+    );
+    el.detailBody.innerHTML = lines.join("");
+  }
+
+  function openDetail() {
+    if (!el.detailOverlay) return;
+    renderUpdateInfo();
+    el.detailOverlay.hidden = false;
+    document.body.classList.add("detail-open");
+    refreshLastCheck();
+    el.detailClose.focus();
+  }
+
+  function closeDetail() {
+    if (!el.detailOverlay || el.detailOverlay.hidden) return;
+    el.detailOverlay.hidden = true;
+    document.body.classList.remove("detail-open");
+    el.detailBtn.focus();
   }
 
   function toast(opts) {
@@ -683,7 +709,7 @@
     state.stale = false;
     el.syncDot.hidden = true;
 
-    renderFooter();
+    renderUpdateInfo();
     refreshLastCheck();
     applyRoute();
     setSyncing(false);
@@ -1170,6 +1196,12 @@
     el.scrim.addEventListener("click", closeSidebar);
     el.updateBtn.addEventListener("click", handleUpdate);
 
+    el.detailBtn.addEventListener("click", openDetail);
+    el.detailClose.addEventListener("click", closeDetail);
+    el.detailOverlay.addEventListener("click", function (ev) {
+      if (ev.target === el.detailOverlay) closeDetail();
+    });
+
     el.topBtn.addEventListener("click", function () {
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
@@ -1323,6 +1355,13 @@
     });
 
     document.addEventListener("keydown", function (ev) {
+      if (!el.detailOverlay.hidden) {
+        if (ev.key === "Escape") {
+          ev.preventDefault();
+          closeDetail();
+        }
+        return;
+      }
       if (ev.key === "/" && document.activeElement !== el.searchInput) {
         ev.preventDefault();
         el.searchInput.focus();
@@ -1352,7 +1391,10 @@
     el.sidebar = document.getElementById("sidebar");
     el.scrim = document.getElementById("scrim");
     el.topStat = document.getElementById("topStat");
-    el.sidebarFoot = document.getElementById("sidebarFoot");
+    el.detailBtn = document.getElementById("detailBtn");
+    el.detailOverlay = document.getElementById("detailOverlay");
+    el.detailBody = document.getElementById("detailBody");
+    el.detailClose = document.getElementById("detailClose");
     el.updateBtn = document.getElementById("updateBtn");
     el.syncDot = document.getElementById("syncDot");
     el.toasts = document.getElementById("toasts");
@@ -1386,7 +1428,7 @@
       }
       el.collapseAll.textContent = state.expanded.size ? "全部收起" : "全部展开";
 
-      renderFooter();
+      renderUpdateInfo();
       refreshLastCheck();
 
       bindEvents();

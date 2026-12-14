@@ -24,6 +24,8 @@
       </span>
     </a>
 
+    <button class="detail-btn" id="detailBtn" type="button" title="查看更新详情">详情</button>
+
     <div class="search" role="search">
       <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
         <circle cx="11" cy="11" r="7"></circle>
@@ -69,7 +71,6 @@
         <button class="text-btn" id="collapseAll" type="button">全部收起</button>
       </div>
       <nav class="nav" id="nav" aria-label="法律法规目录"></nav>
-      <div class="sidebar-foot" id="sidebarFoot"></div>
     </aside>
 
     <main class="content" id="content" tabindex="-1">
@@ -103,6 +104,16 @@
       <path d="M6 11l6-6 6 6"></path>
     </svg>
   </button>
+
+  <div class="detail-overlay" id="detailOverlay" hidden>
+    <div class="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+      <header class="detail-modal-head">
+        <strong id="detailTitle">更新详情</strong>
+        <button class="detail-close" id="detailClose" type="button" aria-label="关闭">&times;</button>
+      </header>
+      <div class="detail-body" id="detailBody"></div>
+    </div>
+  </div>
 
   <div class="toasts" id="toasts" aria-live="polite"></div>
 
