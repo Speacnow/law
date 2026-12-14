@@ -128,6 +128,7 @@ a { color: inherit; text-decoration: none; }
 
 .search input {
   width: 100%;
+  min-width: 0;
   height: 38px;
   padding: 0 34px 0 36px;
   border: 1px solid var(--line-strong);
@@ -1216,7 +1217,8 @@ body.toc-docked .top-btn { right: 376px; }
   .brand-text strong { font-size: 15px; letter-spacing: 0.02em; }
   .brand-text small { display: none; }
   .search { flex: 1 1 auto; min-width: 0; max-width: none; }
-  .search input { padding-left: 32px; padding-right: 30px; }
+  .search input { padding-left: 30px; padding-right: 12px; }
+  body.searching .search input { padding-right: 28px; }
   /* 手机屏窄，提示文字放不下，直接隐藏 */
   .search input::placeholder { color: transparent; }
 
@@ -1301,6 +1303,11 @@ body.toc-docked .top-btn { right: 376px; }
     text-overflow: clip;
     word-break: break-word;
   }
+}
+
+/* 超窄屏：收起品牌文字，给搜索框留出足够宽度 */
+@media (max-width: 340px) {
+  .brand-text { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
