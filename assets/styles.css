@@ -1216,9 +1216,20 @@ body.toc-docked .top-btn { right: 376px; }
   .brand-mark { width: 34px; height: 34px; font-size: 19px; }
   .brand-text strong { font-size: 15px; letter-spacing: 0.02em; }
   .brand-text small { display: none; }
-  .search { flex: 1 1 auto; min-width: 0; max-width: none; }
-  .search input { padding-left: 30px; padding-right: 12px; }
-  body.searching .search input { padding-right: 28px; }
+  /* 移动端默认收成与相邻按钮同尺寸的搜索按钮，聚焦后再展开 */
+  .search {
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    min-width: 0;
+    max-width: none;
+    margin-left: auto;
+  }
+  .search input { padding: 0; }
+  .search-icon { left: 50%; transform: translate(-50%, -50%); }
+  body.searching .search { flex: 1 1 auto; width: auto; margin-left: 0; }
+  body.searching .search input { padding-left: 30px; padding-right: 28px; }
+  body.searching .search-icon { left: 10px; transform: translateY(-50%); }
   /* 手机屏窄，提示文字放不下，直接隐藏 */
   .search input::placeholder { color: transparent; }
 
@@ -1230,7 +1241,6 @@ body.toc-docked .top-btn { right: 376px; }
     transition: max-width 0.28s ease, opacity 0.2s ease;
   }
   body.searching .brand-text { max-width: 0; opacity: 0; }
-  .search-icon { left: 10px; }
   .topbar-stat { display: none; }
   .icon-btn { display: block; flex: none; }
   .sync-btn { width: 38px; padding: 0; justify-content: center; }
