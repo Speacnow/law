@@ -833,8 +833,8 @@ def run_official_sync(force=False, with_content=True, progress=None, dry_run=Fal
             unchanged = bool(prev_m and prev_m.get("hash") == h and os.path.exists(doc_path))
             if unchanged and prev_law:
                 # 正文没变：沿用旧文件，目录结构也沿用旧目录（保持排序等稳定）。
-                law = dict(prev_law)
-                law.update({
+                new_law = dict(prev_law)
+                new_law.update({
                     "title": title,
                     "order": entry["order"],
                     "catalogSource": "official",
@@ -842,6 +842,15 @@ def run_official_sync(force=False, with_content=True, progress=None, dry_run=Fal
                     "sourceUrl": source_url,
                     "contentPath": "data/official-laws/%s.json" % key,
                 })
+                # 效力状态可能随版本变化而正文不变（如废止），不能跟随旧目录丢掉。
+                if status:
+                    new_law["sourceStatus"] = status
+                else:
+                    new_law.pop("sourceStatus", None)
+                if (prev_law.get("sourceStatus") or None) != (status or None):
+                    # 正文没变但效力状态变了，也要记为一次目录更新。
+                    changed_law_ids.append(lid)
+                law = new_law
                 h = prev_m.get("hash") or h
                 chars = prev_m.get("chars", chars)
             else:
