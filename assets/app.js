@@ -9,7 +9,6 @@
   var STORAGE_KEY = "law-compilation:expanded";
 
   var CONFIG = window.LAW_CONFIG || {};
-  var deferredInstallPrompt = null;
 
   var state = {
     catalog: null,
@@ -48,80 +47,6 @@
     // 手机即使开了「桌面版网页」也不会被当成桌面端（触屏指针为 coarse）
     return window.matchMedia("(min-width: 861px) and (pointer: fine)").matches;
   }
-
-  function isStandalone() {
-    return (
-      (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
-      (window.matchMedia && window.matchMedia("(display-mode: fullscreen)").matches) ||
-      window.navigator.standalone === true
-    );
-  }
-
-  function updateInstallRow() {
-    var row = document.getElementById("installRow");
-    if (!row) return;
-    if (isStandalone()) {
-      row.hidden = true;
-      return;
-    }
-    var mobile = window.matchMedia("(max-width: 860px)").matches;
-    if (!mobile) {
-      row.hidden = true;
-      return;
-    }
-    row.hidden = false;
-    var btn = row.querySelector("#installCta");
-    var hint = row.querySelector("#installHint");
-    if (btn) btn.hidden = !deferredInstallPrompt;
-    if (hint) {
-      hint.textContent = deferredInstallPrompt
-        ? "装好后从桌面图标直接打开，不用再开浏览器"
-        : "用浏览器菜单选「安装应用」或「添加到主屏幕」";
-    }
-  }
-
-  function promptInstall() {
-    if (!deferredInstallPrompt) {
-      toast({
-        title: "安装到手机",
-        body: "请在浏览器菜单里选「安装应用」或「添加到主屏幕」。",
-        timeout: 9000,
-      });
-      return;
-    }
-    var ev = deferredInstallPrompt;
-    ev.prompt();
-    ev.userChoice.then(function (choice) {
-      if (choice && choice.outcome === "accepted") {
-        toast({ title: "正在安装…", timeout: 4000 });
-      }
-      deferredInstallPrompt = null;
-      updateInstallRow();
-    }).catch(function () {
-      deferredInstallPrompt = null;
-      updateInstallRow();
-    });
-  }
-
-  function registerPwa() {
-    if (!("serviceWorker" in navigator)) return;
-    if (!/^https?:$/.test(location.protocol)) return;
-    navigator.serviceWorker.register("sw.js").catch(function () {
-      /* 不支持或注册失败时，网页仍可正常使用 */
-    });
-  }
-
-  window.addEventListener("beforeinstallprompt", function (ev) {
-    ev.preventDefault();
-    deferredInstallPrompt = ev;
-    updateInstallRow();
-  });
-
-  window.addEventListener("appinstalled", function () {
-    deferredInstallPrompt = null;
-    updateInstallRow();
-    toast({ title: "已安装", body: "以后从桌面图标直接打开即可。", timeout: 6000 });
-  });
 
   function loadExpanded() {
     try {
@@ -445,10 +370,6 @@
       "<h1>法律法规汇编</h1>" +
       '<p class="lead">按学科分类整理的法律法规原文，覆盖法考常考规范。从左侧目录选择法律即可阅读全文，' +
       "章节可跳转；法规有更新时页面顶部会提示。</p>" +
-      '<div class="install-row" id="installRow" hidden>' +
-      '<button class="install-btn" id="installCta" type="button">安装到手机</button>' +
-      '<span class="install-hint" id="installHint"></span>' +
-      "</div>" +
       '<div class="stat-row">' +
       '<div class="stat"><b>' + catalog.meta.subjectCount + "</b><span>学科</span></div>" +
       '<div class="stat"><b>' + catalog.meta.lawCount + "</b><span>法律法规</span></div>" +
@@ -458,7 +379,6 @@
       "</div>";
 
     document.title = "法律法规汇编";
-    updateInstallRow();
   }
 
   /* ---------------- 右侧：正文阅读器 ---------------- */
@@ -1384,10 +1304,6 @@
     });
 
     el.content.addEventListener("click", function (ev) {
-      if (ev.target.closest("#installCta")) {
-        promptInstall();
-        return;
-      }
       var noEl = ev.target.closest(".art-no");
       if (noEl) {
         var artEl = noEl.closest(".art");
@@ -1544,7 +1460,6 @@
   /* ---------------- 启动 ---------------- */
 
   function init() {
-    registerPwa();
     el.nav = document.getElementById("nav");
     el.content = document.getElementById("content");
     el.searchInput = document.getElementById("searchInput");
