@@ -10,7 +10,7 @@ crons = ["7 22 * * *"]
 
 # 非敏感变量可以直接写在这里；GITHUB_TOKEN 请用 `wrangler secret put GITHUB_TOKEN`
 [vars]
-GITHUB_REPO = "your-name/law"
+GITHUB_REPO = "Speacnow/law"
 GITHUB_WORKFLOW = "sync.yml"
 GITHUB_REF = "main"
 ALLOW_ORIGIN = "*"

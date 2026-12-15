@@ -9,14 +9,14 @@ window.LAW_CONFIG = {
    *   其中 law-sync 是 Worker 名字（wrangler.toml 的 name），
    *   xxx 是你 Cloudflare 账号的 workers.dev 子域（不是 GitHub 用户名）。
    */
-  syncEndpoint: "",
+  syncEndpoint: "https://speacnow-law-sync.pages.dev/api/update",
 
   /**
    * true  = 触发式同步（Worker 转发 GitHub Actions），按钮只负责触发，
    *         页面轮询等待数据更新后再刷新。
    * false = 同步接口直接返回结果（本地 server.py）。
    */
-  asyncSync: false,
+  asyncSync: true,
 
   /** 触发式同步的最长等待时间（毫秒），超时后提示稍后刷新 */
   asyncTimeoutMs: 300000,

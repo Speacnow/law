@@ -30,7 +30,7 @@ const json = (data, status = 200, origin = "*") =>
   });
 
 async function dispatch(env) {
-  const repo = env.GITHUB_REPO;
+  const repo = env.GITHUB_REPO || "Speacnow/law";
   const workflow = env.GITHUB_WORKFLOW || "sync.yml";
   const ref = env.GITHUB_REF || "main";
   const token = env.GITHUB_TOKEN;
@@ -79,7 +79,7 @@ export default {
     }
 
     if (url.pathname === "/api/health") {
-      return json({ ok: true, repo: env.GITHUB_REPO || null }, 200, origin);
+      return json({ ok: true, repo: env.GITHUB_REPO || "Speacnow/law" }, 200, origin);
     }
 
     if (url.pathname === "/api/update") {

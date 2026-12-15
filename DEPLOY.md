@@ -200,6 +200,12 @@ asyncSync: true,
 
 之后点按钮 → Worker 触发 Actions → 页面每 10 秒查一次数据，1–2 分钟后自动刷新。
 
+> **当前实际部署（2026-12-15）**：`workers.dev` 在当前网络连接超时，因此按钮接口改用同一个 Worker 代码生成一个 Cloudflare Pages Function（地址在 `pages.dev`）；`cloudflare/worker.js` 仍部署为 Worker，负责每日 06:07 的兜底 cron。
+>
+> - 按钮接口：`https://speacnow-law-sync.pages.dev/api/update`（健康检查 `/api/health`）
+> - `assets/config.js` 已填上述地址，`asyncSync: true`
+> - 重新部署：见 [cloudflare/README.md](cloudflare/README.md)
+
 ---
 
 ## 三、Cloudflare Pages + Worker
@@ -421,4 +427,3 @@ python tools/official_sync.py --once --dry-run :: 只抓取校验不写盘
 python tools/fetch_source.py          :: 只抓原始目录树（调试用）
 python tools/build_catalog.py         :: 只重建 catalog（不比对）
 ```
-
