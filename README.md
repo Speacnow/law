@@ -29,6 +29,16 @@ start.bat          :: 或 python server.py
 | GitHub + Pages | Pages | GitHub Actions（每天 06:07，可能延后） | 需配 Worker | 0 |
 | Cloudflare Pages + Worker | Pages | Actions + Worker 兜底 | ✅ | 0 |
 
+## 安装成手机 App（PWA）
+
+已按 PWA 做好：不用上架应用商店，也不用装 APK，装上后桌面出现红色「法」图标，点击就是独立窗口、没有浏览器地址栏。
+
+1. 手机浏览器打开 <https://speacnow.github.io/law/>（安卓建议 Chrome / Edge；iPhone 用 Safari）。
+2. 首页点「安装到手机」；没有出现按钮时，用浏览器菜单选「安装应用」或「添加到主屏幕」。
+3. iPhone 没有安装按钮：Safari 点分享 → 「添加到主屏幕」。
+
+装好后和普通 App 一样从桌面打开。联网时自动拿到最新页面和法规数据；离线能打开首页和之前读过的法律。以后要真正的 `.apk` 安装包，可以再基于此页面包一层 WebView。
+
 ## 架构：一个核心 + 三个入口
 
 ```
@@ -57,11 +67,14 @@ tools/official_sync.py             官方数据：公安 / 信访 48 部，按�
 ```
 law/
 ├─ index.html                  页面骨架
+├─ manifest.webmanifest        PWA 清单（名称、图标、独立窗口启动）
+├─ sw.js                       Service Worker（在线优先、离线回退缓存）
 ├─ server.py                   本地服务 + /api/status、/api/update + 后台定时
 ├─ start.bat                   一键启动（本机 + 局域网，手机可访问）
 ├─ assets/
 │  ├─ config.js                站点配置（同步接口地址、轮询时长）
 │  ├─ app.js                   目录、搜索、阅读器、同步交互
+│  ├─ icons/                   PWA / 桌面图标（由 tools/make_icons.py 生成）
 │  └─ styles.css
 ├─ data/
 │  ├─ catalog.json / catalog.js        目录：学科 → 法律 → 章节数
@@ -150,7 +163,6 @@ python tools/heartbeat.py --force      :: 手动更新心跳（防定时任务�
 
 - 基础正文为源站公开条文文本，公安 / 信访数据来自上述官方网站；同步流程会核对这些官方来源的版本 / 正文，仍建议正式引用前到 [国家法律法规数据库](https://flk.npc.gov.cn/) 核对。
 - 部署细节、故障排查、Worker 配置见 [DEPLOY.md](DEPLOY.md)。
-
 
 
 

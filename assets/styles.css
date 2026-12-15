@@ -839,6 +839,33 @@ mark.hl {
   line-height: 1.9;
 }
 
+.install-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+.install-row[hidden] { display: none; }
+.install-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 15px;
+  border: 1px solid #e0bbb2;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--accent);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.install-btn:hover { border-color: var(--accent-2); background: var(--accent-soft); }
+.install-btn:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+.install-hint { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
 .stat-row {
   display: flex;
   flex-wrap: wrap;
