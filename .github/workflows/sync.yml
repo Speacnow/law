@@ -2,8 +2,10 @@ name: 同步法律法规
 
 on:
   schedule:
-    # UTC 时间。每天 22:00 UTC = 北京时间次日 06:00
-    - cron: "0 22 * * *"
+    # UTC 时间。22:07 UTC = 北京时间次日 06:07。
+    # 避开整点：GitHub 文档明确说明整点排队更容易被延迟。
+    # 注意 GitHub 的 schedule 只是尽力而为，不能保证准点。
+    - cron: "7 22 * * *"
   # 允许在网页 / Actions 页面手动触发（Cloudflare Worker 也调这个）
   workflow_dispatch:
 

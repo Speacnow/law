@@ -3,10 +3,10 @@ name = "law-sync"
 main = "worker.js"
 compatibility_date = "2025-01-01"
 
-# 每周一 06:00（北京时间）兜底触发一次 GitHub Actions
-# UTC 周日 22:00
+# 每天 06:07（北京时间）兜底触发一次 GitHub Actions
+# UTC 22:07（次日）
 [triggers]
-crons = ["0 22 * * 0"]
+crons = ["7 22 * * *"]
 
 # 非敏感变量可以直接写在这里；GITHUB_TOKEN 请用 `wrangler secret put GITHUB_TOKEN`
 [vars]

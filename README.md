@@ -26,7 +26,7 @@ start.bat          :: 或 python server.py
 | 方式 | 页面 | 更新触发 | 点击更新 | 费用 |
 | --- | --- | --- | --- | --- |
 | 本机 | `server.py` | 服务内置定时 | ✅ | 0 |
-| GitHub + Pages | Pages | GitHub Actions（每天 06:00） | 需配 Worker | 0 |
+| GitHub + Pages | Pages | GitHub Actions（每天 06:07，可能延后） | 需配 Worker | 0 |
 | Cloudflare Pages + Worker | Pages | Actions + Worker 兜底 | ✅ | 0 |
 
 ## 架构：一个核心 + 三个入口
@@ -150,7 +150,6 @@ python tools/heartbeat.py --force      :: 手动更新心跳（防定时任务�
 
 - 基础正文为源站公开条文文本，公安 / 信访数据来自上述官方网站；同步流程会核对这些官方来源的版本 / 正文，仍建议正式引用前到 [国家法律法规数据库](https://flk.npc.gov.cn/) 核对。
 - 部署细节、故障排查、Worker 配置见 [DEPLOY.md](DEPLOY.md)。
-
 
 
 

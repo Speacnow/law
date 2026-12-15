@@ -171,7 +171,9 @@ git push -u origin main
 
 ### 2.6 每天自动
 
-`on.schedule` 已经写好：**每天 06:00（北京时间）**。不用再配置。
+`on.schedule` 已经写好：**每天 06:07（北京时间）**。不用再配置。
+
+> **重要**：GitHub 的 `schedule` 是「尽力而为」，不是准点闹钟。实测本仓库曾延后 2–12 小时，偶尔也可能跳过当天一轮；这是 GitHub 的排队行为，不是同步脚本报错。想要 06:00 左右更稳，用下面的 Cloudflare Worker 每日定时兜底（Worker 会调 `workflow_dispatch`），或者到 Actions 页面手动点 `Run workflow`。
 
 工作流里还带了一个**心跳**步骤（`tools/heartbeat.py`）：如果距上次心跳超过 25 天，就写一次 `data/heartbeat.json` 并提交。这样即使法条两个月没变化，仓库也不会「60 天无提交」，定时任务不会被 GitHub 暂停。本地想手动更新心跳：
 
@@ -359,7 +361,7 @@ GET  /api/office/laws/lawVersion             版本号
 | GitHub Actions 提交 403 | 没开写权限 | 第 2.3 步 |
 | Pages 打开 404 | 分支/目录选错 | `main` + `/ (root)` |
 | Actions 定时不跑了 | 仓库 60 天无提交被暂停 | 已内置**心跳**（`tools/heartbeat.py`，每月自动提交一次时间戳）；万一还是停了，Actions 页面点 `Enable workflow` |
-| 定时比预期晚 | GitHub cron 有 5–15 分钟延迟 | 正常，周更无所谓 |
+| 定时比预期晚或当天没跑 | GitHub `schedule` 是尽力而为，实测可延后数小时甚至漏掉一轮 | 正常；需要准点用 Worker 每日定时兜底，或 Actions 手动 `Run workflow`。页面「上次核对」会显示最后一次真正跑成功的时间 |
 | 正文 404 / 「该法正文尚未同步」 | 新增的法还没同步 | 点同步，或等下一次定时 |
 | Windows 控制台中文乱码 | 终端编码 | 用 `start.bat`（已 `chcp 65001`） |
 | 双击 `start.bat` 弹「Windows 安全中心无法打开此文件 / Internet 安全设置阻止打开一个或多个文件 …NUL」 | ① bat 若是 Linux 换行（LF），cmd 解析 `start … >nul` 会走偏（**已改成 CRLF**）② 文件带「来自网络」标记，或直接在压缩包里双击 | 先解压到本地再双击；右键文件 → 属性 → 勾选「解除锁定」；或 PowerShell 执行 `Get-ChildItem -Recurse \| Unblock-File` |
@@ -419,5 +421,4 @@ python tools/official_sync.py --once --dry-run :: 只抓取校验不写盘
 python tools/fetch_source.py          :: 只抓原始目录树（调试用）
 python tools/build_catalog.py         :: 只重建 catalog（不比对）
 ```
-
 
